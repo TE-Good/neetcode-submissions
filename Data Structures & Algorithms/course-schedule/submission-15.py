@@ -1,0 +1,27 @@
+class Solution:
+    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
+        pre_map = {i: [] for i in range(numCourses)}
+        for crs, pre in prerequisites:
+            pre_map[crs].append(pre)
+
+        visiting = set()
+        visited = set()
+
+        def dfs(crs):
+            if crs in visited:
+                return True
+            if crs in visiting:
+                return False
+
+            visiting.add(crs)
+            for pre in pre_map[crs]:
+                if dfs(pre) is False:
+                    return False
+            visited.add(crs)
+            visiting.remove(crs)
+            return True
+
+        for crs in range(numCourses):
+            if dfs(crs) is False:
+                return False
+        return True
